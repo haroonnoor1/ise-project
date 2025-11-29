@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Student Panel</h2>
+                <p id="studentName"></p>
+                <p id="studentReg"></p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showSection('overview')" class="active">Dashboard</a></li>
+                <li><a href="#" onclick="showSection('attendance')">My Attendance</a></li>
+                <li><a href="#" onclick="showSection('results')">My Results</a></li>
+            </ul>
+
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <h1>Student Dashboard</h1>
+                <p class="user-info">Welcome back, <span id="userName"></span></p>
+            </div>
+
+            <!-- Alerts Section -->
+            <div id="alertsSection"></div>
+
+            <!-- Overview Section -->
+            <div id="overview-section" class="section">
+                <div class="cards-grid">
+                    <div class="card primary">
+                        <h3>Enrolled Courses</h3>
+                        <p class="value" id="totalCourses">0</p>
+                    </div>
+                    <div class="card success">
+                        <h3>Average Attendance</h3>
+                        <p class="value" id="avgAttendance">0%</p>
+                    </div>
+                    <div class="card warning">
+                        <h3>CGPA</h3>
+                        <p class="value" id="cgpa">0.0</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2>My Courses</h2>
+                    <div id="coursesOverview"></div>
+                </div>
+            </div>
+
+            <!-- Attendance Section -->
+            <div id="attendance-section" class="section hidden">
+                <div class="content-section">
+                    <h2>My Attendance</h2>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Present</th>
+                                    <th>Absent</th>
+                                    <th>Total Classes</th>
+                                    <th>Percentage</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <!-- Attendance data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="section hidden">
+                <div class="content-section">
+                    <h2>My Results</h2>
+                    
+                    <div class="form-group">
+                        <label>Select Course</label>
+                        <select id="resultsCourse" onchange="loadResultDetails()">
+                            <option value="">-- Select Course --</option>
+                        </select>
+                    </div>
+
+                    <div id="resultDetails" class="hidden">
+                        <!-- Detailed results will be shown here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>

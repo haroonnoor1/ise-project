@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+                <p id="adminName"></p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showSection('overview')" class="active">Dashboard</a></li>
+                <li><a href="#" onclick="showSection('courses')">Manage Courses</a></li>
+                <li><a href="#" onclick="showSection('users')">Manage Users</a></li>
+                <li><a href="#" onclick="showSection('reports')">Reports</a></li>
+            </ul>
+
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <h1>Admin Dashboard</h1>
+                <p class="user-info">Welcome back, <span id="userName"></span></p>
+            </div>
+
+            <!-- Overview Section -->
+            <div id="overview-section" class="section">
+                <div class="cards-grid">
+                    <div class="card primary">
+                        <h3>Total Courses</h3>
+                        <p class="value" id="totalCourses">0</p>
+                    </div>
+                    <div class="card success">
+                        <h3>Total Students</h3>
+                        <p class="value" id="totalStudents">0</p>
+                    </div>
+                    <div class="card warning">
+                        <h3>Total Teachers</h3>
+                        <p class="value" id="totalTeachers">0</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2>Recent Activity</h2>
+                    <p>System is running smoothly. All modules are operational.</p>
+                </div>
+            </div>
+
+            <!-- Courses Section -->
+            <div id="courses-section" class="section hidden">
+                <div class="content-section">
+                    <h2>Manage Courses</h2>
+                    
+                    <button class="btn btn-success" onclick="showAddCourseForm()">+ Add New Course</button>
+
+                    <!-- Add Course Form (Initially Hidden) -->
+                    <div id="addCourseForm" class="hidden" style="margin-top: 20px;">
+                        <h3>Add New Course</h3>
+                        <form onsubmit="addCourse(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Course Code</label>
+                                    <input type="text" id="courseCode" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Course Name</label>
+                                    <input type="text" id="courseName" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Assign Teacher</label>
+                                    <select id="courseTeacher" required>
+                                        <option value="">-- Select Teacher --</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Total Classes</label>
+                                    <input type="number" id="totalClasses" value="30" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-success">Add Course</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideAddCourseForm()">Cancel</button>
+                        </form>
+                    </div>
+
+                    <div id="coursesList" class="table-container">
+                        <!-- Courses table will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="users-section" class="section hidden">
+                <div class="content-section">
+                    <h2>Manage Users</h2>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Name</th>
+                                    <th>Role</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Users will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports-section" class="section hidden">
+                <div class="content-section">
+                    <h2>System Reports</h2>
+                    
+                    <div class="form-group">
+                        <label>Select Report Type</label>
+                        <select id="reportType" onchange="generateReport()">
+                            <option value="">-- Select Report --</option>
+                            <option value="attendance">Attendance Summary</option>
+                            <option value="results">Results Summary</option>
+                            <option value="courses">Courses Overview</option>
+                        </select>
+                    </div>
+
+                    <div id="reportContent" style="margin-top: 20px;">
+                        <!-- Report content will appear here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

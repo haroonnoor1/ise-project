@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Teacher Panel</h2>
+                <p id="teacherName"></p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showSection('overview')" class="active">Dashboard</a></li>
+                <li><a href="#" onclick="showSection('attendance')">Mark Attendance</a></li>
+                <li><a href="#" onclick="showSection('results')">Upload Results</a></li>
+                <li><a href="#" onclick="showSection('students')">View Students</a></li>
+            </ul>
+
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <h1>Teacher Dashboard</h1>
+                <p class="user-info">Welcome back, <span id="userName"></span></p>
+            </div>
+
+            <!-- Overview Section -->
+            <div id="overview-section" class="section">
+                <div class="cards-grid">
+                    <div class="card primary">
+                        <h3>My Courses</h3>
+                        <p class="value" id="totalCourses">0</p>
+                    </div>
+                    <div class="card success">
+                        <h3>Total Students</h3>
+                        <p class="value" id="totalStudents">0</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2>My Courses</h2>
+                    <div id="coursesOverview"></div>
+                </div>
+            </div>
+
+            <!-- Attendance Section -->
+            <div id="attendance-section" class="section hidden">
+                <div class="content-section">
+                    <h2>Mark Attendance</h2>
+                    
+                    <div class="form-group">
+                        <label>Select Course</label>
+                        <select id="attendanceCourse" onchange="loadAttendanceTable()">
+                            <option value="">-- Select Course --</option>
+                        </select>
+                    </div>
+
+                    <div id="attendanceTable" class="hidden">
+                        <h3>Student Attendance</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Name</th>
+                                        <th>Present</th>
+                                        <th>Absent</th>
+                                        <th>Percentage</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceTableBody">
+                                    <!-- Attendance data will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="section hidden">
+                <div class="content-section">
+                    <h2>Upload/Edit Results</h2>
+                    
+                    <div class="form-group">
+                        <label>Select Course</label>
+                        <select id="resultsCourse" onchange="loadResultsTable()">
+                            <option value="">-- Select Course --</option>
+                        </select>
+                    </div>
+
+                    <div id="resultsTable" class="hidden">
+                        <h3>Student Results</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Name</th>
+                                        <th>Total Marks</th>
+                                        <th>Grade</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resultsTableBody">
+                                    <!-- Results data will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Section -->
+            <div id="students-section" class="section hidden">
+                <div class="content-section">
+                    <h2>View Students</h2>
+                    
+                    <div class="form-group">
+                        <label>Select Course</label>
+                        <select id="studentsCourse" onchange="loadStudentsTable()">
+                            <option value="">-- Select Course --</option>
+                        </select>
+                    </div>
+
+                    <div id="studentsTable" class="hidden">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Name</th>
+                                        <th>Registration No</th>
+                                        <th>Email</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentsTableBody">
+                                    <!-- Students data will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Attendance Modal -->
+    <div id="editAttendanceModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Edit Attendance</h2>
+            <form onsubmit="updateAttendance(event)">
+                <input type="hidden" id="editStudentId">
+                <input type="hidden" id="editCourseId">
+                
+                <div class="form-group">
+                    <label>Student Name</label>
+                    <input type="text" id="editStudentName" readonly>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Present</label>
+                        <input type="number" id="editPresent" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Absent</label>
+                        <input type="number" id="editAbsent" min="0" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-success">Update</button>
+                <button type="button" class="btn btn-secondary" onclick="closeEditAttendanceModal()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Results Modal -->
+    <div id="editResultsModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Edit Results</h2>
+            <form onsubmit="updateResults(event)">
+                <input type="hidden" id="resultStudentId">
+                <input type="hidden" id="resultCourseId">
+                
+                <div class="form-group">
+                    <label>Student Name</label>
+                    <input type="text" id="resultStudentName" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label>Quiz Marks (comma-separated, e.g., 8,9,7)</label>
+                    <input type="text" id="resultQuizzes" placeholder="8,9,7" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Assignment Marks (comma-separated, e.g., 18,20,17)</label>
+                    <input type="text" id="resultAssignments" placeholder="18,20,17" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Midterm Marks</label>
+                        <input type="number" id="resultMidterm" min="0" max="25" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Final Marks</label>
+                        <input type="number" id="resultFinal" min="0" max="40" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-success">Update</button>
+                <button type="button" class="btn btn-secondary" onclick="closeEditResultsModal()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-content h2 {
+            margin-bottom: 20px;
+        }
+    </style>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/teacher.js"></script>
+</body>
+</html>
